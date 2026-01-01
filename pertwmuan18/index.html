@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Contoh Alert dan Dialog Box</title>
+</head>
+<body>
+    <!-- Tombol untuk menjalankan semua dialog -->
+    <button onclick="runDialog()">Tampilkan Dialog</button>
+    
+    <!-- Tempat menampilkan hasil -->
+    <div id="result"></div>
+
+    <script>
+        // Fungsi untuk menjalankan semua dialog secara berurutan
+        function runDialog() {
+            // 1. Alert Box - Ucapan selamat datang
+            alert("Selamat datang di website interaktif JavaScript!");
+            
+            // 2. Confirm Box - Menanyakan pengisian data
+            const konfirmasi = confirm("Apakah Anda ingin mengisi data pengguna?");
+            
+            if (konfirmasi) {
+                // 3. Prompt Box - Meminta input nama
+                const nama = prompt("Masukkan nama Anda!");
+                
+                if (nama !== null && nama.trim() !== "") {
+                    // 4. Menampilkan informasi di halaman web
+                    document.getElementById("result").innerHTML = 
+                        "<h2>Interaksi JavaScript</h2>" +
+                        "<p>Halo, " + nama + "! Terima kasih telah mengisi data.</p>";
+                } else {
+                    document.getElementById("result").innerHTML = 
+                        "<p>Anda tidak memasukkan nama.</p>";
+                }
+            } else {
+                document.getElementById("result").innerHTML = 
+                    "<p>Anda membatalkan pengisian data.</p>";
+            }
+        }
+    </script>
+</body>
+</html>
